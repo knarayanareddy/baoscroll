@@ -7,8 +7,8 @@ export default defineConfig({
   base: './',
   server: {
     port: 4317,
-    host: true,
-    allowedHosts: true
+    host: process.env.VITE_DEV_HOST || '127.0.0.1',
+    allowedHosts: (process.env.VITE_ALLOWED_HOSTS || 'localhost,127.0.0.1').split(',').map((h) => h.trim()).filter(Boolean)
   },
   build: {
     target: 'es2019',
