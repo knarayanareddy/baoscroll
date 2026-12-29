@@ -79,3 +79,18 @@ SMOKE_SHOTS=1 node scripts/smoke.mjs   # also writes frames to shots/
 ## Stack
 
 Vite, Three.js, GSAP ScrollTrigger and Lenis.
+
+## Checks and CI
+
+- `npm run build` builds every story entry with Vite.
+- `npm run audit` runs `npm audit --audit-level=high`; the lockfile is expected to report no high or critical advisories.
+- `npm run smoke` and the `clockmaker:*` scripts need a local Chrome binary installed with `npx puppeteer browsers install chrome`.
+- `.github/workflows/ci.yml` runs install, build and audit on pushes to `main` and on pull requests.
+- `.github/workflows/clockmaker-qa.yml` runs the heavier Clockmaker visual QA suite on matching pull requests.
+- `.github/workflows/deploy.yml` publishes `dist/` to GitHub Pages.
+
+## Security notes
+
+- Dev servers bind to `127.0.0.1` by default. Set `VITE_DEV_HOST` and `VITE_ALLOWED_HOSTS` (comma-separated) to expose a server on purpose; `allowedHosts` is no longer `true`.
+- Three.js is still on the 0.166 line because newer releases need browser verification of shaders and renderer behavior.
+- The Puppeteer scripts launch headless Chrome with `--no-sandbox` for CI; run them only against the local preview server.
