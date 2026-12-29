@@ -28,7 +28,7 @@
     "three": "^0.166.1"
   },
   "devDependencies": {
-    "pixelmatch": "^7.2.0",
+    "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "puppeteer": "^26.3.0",
     "vite": "^8.4.6"
